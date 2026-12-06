@@ -8,3 +8,5 @@ hybrid_profile.json
 error_analysis_profile.json
 hybrid_cv_top20.json
 hybrid_model_top20.json
+stress_data*/
+stress_smoke*

@@ -32,19 +32,19 @@ def hybrid_candidates(
     b_rows: list[dict[str, str]],
     index: CharTfidfIndex,
     top_k: int = 100,
+    max_query_terms: int | None = 12,
 ) -> tuple[list[CandidateResult], dict[str, float]]:
     """Union bounded char retrieval with exact, multi-field blocks.
 
     Blocks use only equality of observed fields; they are candidate routes, not
     acceptance rules. The scorer decides whether a generated pair is a match.
     """
-    char_candidates, profile = top_char_candidates([normalize_name(row.get("name", "")) for row in a_rows], index, top_k)
+    char_candidates, profile = top_char_candidates(
+        [normalize_name(row.get("name", "")) for row in a_rows], index, top_k, max_query_terms
+    )
     pair_scores = {(item.a_index, item.b_index): item.cosine for item in char_candidates}
     block_fields = (
-        ("registry_ref",),
         ("jurisdiction", "city", "year"),
-        ("jurisdiction", "year"),
-        ("city", "year"),
     )
     indexes: dict[tuple[str, ...], dict[tuple[str, ...], list[int]]] = {}
     for fields in block_fields:
@@ -65,4 +65,5 @@ def hybrid_candidates(
     profile["structured_candidate_count"] = float(len(candidates) - len(char_candidates))
     profile["candidate_count"] = float(len(candidates))
     profile["block_route_count"] = float(len(block_fields))
+    profile["max_query_terms"] = float(max_query_terms or 0)
     return candidates, profile

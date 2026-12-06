@@ -1,6 +1,6 @@
 {
-  "expected_precision": 0.89,
-  "expected_recall": 0.75,
-  "expected_f1": 0.82,
-  "how_you_measured": "Estimated with five-fold cross-validation grouped by A record_id on the 2,500-row sample, using the hybrid top-20 character and structured candidate routes, ten hard negatives per sampled A row, and a NumPy logistic scorer. The out-of-fold result was precision 0.8902, recall 0.7520, and F1 0.8153; candidate-generation recall was measured separately at 95.33%."
+  "expected_precision": 0.94,
+  "expected_recall": 0.69,
+  "expected_f1": 0.80,
+  "how_you_measured": "Estimated with five-fold cross-validation grouped by A record_id on the 2,500-row sample, using top-20 character retrieval restricted to eight rare query grams, the exact jurisdiction-city-year block, ten hard negatives per sampled A row, and a NumPy logistic scorer. The out-of-fold result was precision 0.9389, recall 0.6901, and F1 0.7955 at threshold 0.970; candidate-generation recall was measured separately at 93.81%."
 }

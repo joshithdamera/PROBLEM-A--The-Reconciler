@@ -80,9 +80,9 @@ def run(args: argparse.Namespace) -> None:
     sampled_a = [a_rows[i] for i in a_indices]
     a_ids = [row["record_id"] for row in sampled_a]
     b_ids = [row["record_id"] for row in b_rows]
-    index = CharTfidfIndex(min_n=4, max_n=5, max_df_ratio=0.02)
+    index = CharTfidfIndex(min_n=5, max_n=5, max_df_ratio=0.02)
     index.fit([normalize_name(row["name"]) for row in b_rows])
-    candidates, candidate_profile = hybrid_candidates(sampled_a, b_rows, index, top_k=args.top_k)
+    candidates, candidate_profile = hybrid_candidates(sampled_a, b_rows, index, top_k=args.top_k, max_query_terms=args.max_query_terms)
     triples = [(a_indices[a_i], b_i, cosine) for a_i, b_i, cosine in ((c.a_index, c.b_index, c.cosine) for c in candidates)]
     # Convert candidate row indices back to the sampled-A index for features.
     feature_candidates = [(a_i, b_i, cosine) for a_i, b_i, cosine in [(c.a_index, c.b_index, c.cosine) for c in candidates]]
@@ -116,7 +116,7 @@ def run(args: argparse.Namespace) -> None:
     }
     result = metrics(predicted, truth)
     threshold_grid = []
-    for cutoff in np.arange(0.50, 1.001, 0.025):
+    for cutoff in np.arange(0.90, 0.991, 0.005):
         grid_predicted = {
             (a_ids[feature_candidates[i][0]], b_ids[feature_candidates[i][1]])
             for i in valid_rows
@@ -156,6 +156,7 @@ def main() -> int:
     parser.add_argument("--hard-negatives", type=int, default=10)
     parser.add_argument("--folds", type=int, default=5)
     parser.add_argument("--threshold", type=float, default=0.5)
+    parser.add_argument("--max-query-terms", type=int, default=12)
     parser.add_argument("--model-out", type=Path, default=Path("hybrid_model.json"))
     parser.add_argument("--report", type=Path, default=Path("hybrid_cv_report.json"))
     args = parser.parse_args()

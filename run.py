@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import json
 import sys
 import time
@@ -35,11 +36,18 @@ REGISTER_FIELDS = [
 
 
 def read_register(path: Path) -> list[dict[str, str]]:
-    with path.open("r", newline="", encoding="utf-8-sig") as handle:
-        reader = csv.DictReader(handle)
-        if reader.fieldnames is None or any(field not in reader.fieldnames for field in REGISTER_FIELDS):
-            raise ValueError(f"{path} does not have the required register columns")
-        return [{field: (row.get(field) or "").strip() for field in reader.fieldnames} for row in reader]
+    raw = path.read_bytes()
+    last_error: Exception | None = None
+    for encoding in ("utf-8-sig", "utf-16", "latin-1"):
+        try:
+            text = raw.decode(encoding)
+            reader = csv.DictReader(io.StringIO(text, newline=""), strict=True)
+            if reader.fieldnames is None or any(field not in reader.fieldnames for field in REGISTER_FIELDS):
+                raise ValueError(f"{path} does not have the required register columns")
+            return [{field: (row.get(field) or "").strip() for field in REGISTER_FIELDS} for row in reader]
+        except (UnicodeDecodeError, UnicodeError, csv.Error, ValueError) as exc:
+            last_error = exc
+    raise ValueError(f"could not parse {path}: {last_error}")
 
 
 def write_matches(path: Path, pairs: list[tuple[str, str]]) -> None:
@@ -58,6 +66,7 @@ def run(
     method: str = "baseline",
     model_path: Path | None = None,
     top_k: int = 20,
+    max_query_terms: int | None = 12,
 ) -> dict[str, float | int | str]:
     started = time.perf_counter()
     profile: dict[str, float | int | str] = {"threshold": threshold, "method": method}
@@ -73,7 +82,7 @@ def run(
     profile["normalize_seconds"] = time.perf_counter() - normalize_start
 
     index_start = time.perf_counter()
-    index = CharTfidfIndex(min_n=4, max_n=5, max_df_ratio=0.02)
+    index = CharTfidfIndex(min_n=5 if method == "hybrid" else 4, max_n=5, max_df_ratio=0.02)
     index.fit(b_names)
     profile["index_seconds"] = time.perf_counter() - index_start
     profile["b_rows"] = len(b_rows)
@@ -86,7 +95,7 @@ def run(
     elif method == "hybrid":
         if model_path is None:
             raise ValueError("--model is required for --method hybrid")
-        candidates, candidate_profile = hybrid_candidates(a_rows, b_rows, index, top_k=top_k)
+        candidates, candidate_profile = hybrid_candidates(a_rows, b_rows, index, top_k=top_k, max_query_terms=max_query_terms)
     else:
         raise ValueError(f"unknown method: {method}")
     profile.update({f"candidate_{key}": value for key, value in candidate_profile.items()})
@@ -126,10 +135,15 @@ def main() -> int:
     parser.add_argument("--method", choices=("baseline", "hybrid"), default="baseline")
     parser.add_argument("--model", type=Path)
     parser.add_argument("--top-k", type=int, default=20)
+    parser.add_argument("--max-query-terms", type=int, default=12)
     args = parser.parse_args()
     if not 0.0 <= args.threshold <= 1.0:
         parser.error("--threshold must be between 0 and 1")
-    profile = run(args.a_csv, args.b_csv, args.matches_csv, args.threshold, args.profile_out, args.method, args.model, args.top_k)
+    try:
+        profile = run(args.a_csv, args.b_csv, args.matches_csv, args.threshold, args.profile_out, args.method, args.model, args.top_k, args.max_query_terms)
+    except (OSError, UnicodeError, ValueError, csv.Error) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     print(json.dumps(profile, indent=2, sort_keys=True))
     return 0
 

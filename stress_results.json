@@ -1,0 +1,86 @@
+{
+  "results": [
+    {
+      "name": "50k noisy BOM UTF-8 quoted commas accents",
+      "output_bytes": 297680,
+      "pinning": "unavailable",
+      "returncode": 0,
+      "seconds": 28.20233412500238,
+      "status": "ok",
+      "stderr_tail": "",
+      "traceback": false
+    },
+    {
+      "deterministic_byte_match": true,
+      "name": "50k noisy deterministic repeat",
+      "output_bytes": 297680,
+      "pinning": "unavailable",
+      "returncode": 0,
+      "seconds": 31.614293750026263,
+      "status": "ok",
+      "stderr_tail": "",
+      "traceback": false
+    },
+    {
+      "name": "30k scaled",
+      "output_bytes": 134544,
+      "pinning": "unavailable",
+      "returncode": 0,
+      "seconds": 16.315760499972384,
+      "status": "ok",
+      "stderr_tail": "",
+      "traceback": false
+    },
+    {
+      "name": "80k scaled",
+      "output_bytes": 963618,
+      "pinning": "unavailable",
+      "returncode": 0,
+      "seconds": 57.52811183396261,
+      "status": "ok",
+      "stderr_tail": "",
+      "traceback": false
+    },
+    {
+      "name": "Latin-1 odd encoding",
+      "output_bytes": 16,
+      "pinning": "unavailable",
+      "returncode": 0,
+      "seconds": 1.7270207079709508,
+      "status": "ok",
+      "stderr_tail": "",
+      "traceback": false
+    },
+    {
+      "name": "UTF-16 odd encoding",
+      "output_bytes": 16,
+      "pinning": "unavailable",
+      "returncode": 0,
+      "seconds": 0.41930345800938085,
+      "status": "ok",
+      "stderr_tail": "",
+      "traceback": false
+    },
+    {
+      "name": "empty input graceful rejection",
+      "output_bytes": 0,
+      "pinning": "unavailable",
+      "returncode": 2,
+      "seconds": 0.2861707920092158,
+      "status": "handled_error",
+      "stderr_tail": "ERROR: could not parse stress_data_final8/empty.csv: stress_data_final8/empty.csv does not have the required register columns\n",
+      "traceback": false
+    },
+    {
+      "name": "malformed input graceful rejection",
+      "output_bytes": 0,
+      "pinning": "unavailable",
+      "returncode": 2,
+      "seconds": 0.2926126249949448,
+      "status": "handled_error",
+      "stderr_tail": "ERROR: could not parse stress_data_final8/malformed.csv: unexpected end of data\n",
+      "traceback": false
+    }
+  ],
+  "taskset_available": false
+}

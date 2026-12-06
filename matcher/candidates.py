@@ -100,7 +100,7 @@ class CharTfidfIndex:
             return list(scores.items())
         return [(b_index, score) for b_index, score in scores.items() if score >= threshold]
 
-    def query_topk(self, name: str, top_k: int) -> list[tuple[int, float]]:
+    def query_topk(self, name: str, top_k: int, max_terms: int | None = None) -> list[tuple[int, float]]:
         """Vectorized bounded query used when only the best neighbors matter."""
         counts = char_ngrams(name, self.min_n, self.max_n)
         if not counts:
@@ -113,16 +113,28 @@ class CharTfidfIndex:
         query_norm = math.sqrt(sum(weight * weight for weight in weighted.values()))
         if not query_norm:
             return []
-        scores = np.zeros(self.n_documents, dtype=np.float64)
-        for gram, weight in weighted.items():
+        terms = list(weighted.items())
+        if max_terms is not None and len(terms) > max_terms:
+            terms.sort(key=lambda item: len(self.posting_ids.get(item[0], ())))
+            terms = terms[:max_terms]
+        id_parts = []
+        value_parts = []
+        for gram, weight in terms:
             ids = self.posting_ids.get(gram)
             if ids is not None:
-                np.add.at(scores, ids, (weight / query_norm) * self.posting_weights[gram])
-        nonzero = np.flatnonzero(scores)
+                id_parts.append(ids)
+                value_parts.append((weight / query_norm) * self.posting_weights[gram])
+        if not id_parts:
+            return []
+        all_ids = np.concatenate(id_parts)
+        all_values = np.concatenate(value_parts)
+        nonzero, inverse = np.unique(all_ids, return_inverse=True)
+        scores = np.bincount(inverse, weights=all_values)
         if len(nonzero) > top_k:
-            keep = np.argpartition(scores[nonzero], -top_k)[-top_k:]
+            keep = np.argpartition(scores, -top_k)[-top_k:]
             nonzero = nonzero[keep]
-        return [(int(b_index), float(scores[b_index])) for b_index in nonzero]
+            scores = scores[keep]
+        return [(int(b_index), float(score)) for b_index, score in zip(nonzero, scores)]
 
 
 def generate_char_candidates(
@@ -158,6 +170,7 @@ def top_char_candidates(
     a_names: list[str],
     index: CharTfidfIndex,
     top_k: int = 100,
+    max_query_terms: int | None = None,
 ) -> tuple[list[CandidateResult], dict[str, float]]:
     """Keep only the top-k shared-name candidates per A row.
 
@@ -169,7 +182,7 @@ def top_char_candidates(
     shared_pair_count = 0
     nonempty_queries = 0
     for a_index, name in enumerate(a_names):
-        matches = index.query_topk(name, top_k=top_k)
+        matches = index.query_topk(name, top_k=top_k, max_terms=max_query_terms)
         shared_pair_count += len(matches)
         if name:
             nonempty_queries += 1
