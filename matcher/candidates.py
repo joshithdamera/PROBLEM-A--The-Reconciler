@@ -27,9 +27,10 @@ class CharTfidfIndex:
     one character n-gram with the A name.
     """
 
-    def __init__(self, min_n: int = 3, max_n: int = 5):
+    def __init__(self, min_n: int = 3, max_n: int = 5, max_df_ratio: float = 0.10):
         self.min_n = min_n
         self.max_n = max_n
+        self.max_df_ratio = max_df_ratio
         self.n_documents = 0
         self.idf: dict[str, float] = {}
         self.postings: dict[str, list[tuple[int, float]]] = {}
@@ -45,15 +46,19 @@ class CharTfidfIndex:
             document_frequencies.update(counts.keys())
 
         n_docs = max(1, self.n_documents)
+        max_df = max(1, int(self.max_df_ratio * n_docs))
         self.idf = {
             gram: math.log((1.0 + n_docs) / (1.0 + df)) + 1.0
             for gram, df in document_frequencies.items()
+            if df <= max_df
         }
         posting_lists: dict[str, list[tuple[int, float]]] = defaultdict(list)
         norms = np.zeros(self.n_documents, dtype=np.float64)
         for b_index, counts in enumerate(term_counts):
             weighted: dict[str, float] = {}
             for gram, count in counts.items():
+                if gram not in self.idf:
+                    continue
                 weight = (1.0 + math.log(count)) * self.idf[gram]
                 weighted[gram] = weight
                 norms[b_index] += weight * weight

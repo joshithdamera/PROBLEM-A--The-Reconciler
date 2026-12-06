@@ -3,7 +3,7 @@
 
 Usage:
     python3 run.py register_a.csv register_b.csv matches.csv
-    python3 run.py register_a.csv register_b.csv matches.csv --threshold 0.52
+    python3 run.py register_a.csv register_b.csv matches.csv --threshold 0.80
 """
 
 from __future__ import annotations
@@ -61,11 +61,12 @@ def run(a_path: Path, b_path: Path, output_path: Path, threshold: float, profile
     profile["normalize_seconds"] = time.perf_counter() - normalize_start
 
     index_start = time.perf_counter()
-    index = CharTfidfIndex(min_n=3, max_n=5)
+    index = CharTfidfIndex(min_n=4, max_n=5, max_df_ratio=0.02)
     index.fit(b_names)
     profile["index_seconds"] = time.perf_counter() - index_start
     profile["b_rows"] = len(b_rows)
     profile["tfidf_terms"] = len(index.idf)
+    profile["tfidf_max_df_ratio"] = index.max_df_ratio
     profile["posting_count"] = sum(len(postings) for postings in index.postings.values())
 
     candidates, candidate_profile = generate_char_candidates(a_names, index, threshold=threshold)
@@ -92,7 +93,7 @@ def main() -> int:
     parser.add_argument("a_csv", type=Path)
     parser.add_argument("b_csv", type=Path)
     parser.add_argument("matches_csv", type=Path)
-    parser.add_argument("--threshold", type=float, default=0.52)
+    parser.add_argument("--threshold", type=float, default=0.80)
     parser.add_argument("--profile-out", type=Path)
     args = parser.parse_args()
     if not 0.0 <= args.threshold <= 1.0:
