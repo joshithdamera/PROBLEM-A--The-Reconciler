@@ -34,6 +34,8 @@ class CharTfidfIndex:
         self.n_documents = 0
         self.idf: dict[str, float] = {}
         self.postings: dict[str, list[tuple[int, float]]] = {}
+        self.posting_ids: dict[str, np.ndarray] = {}
+        self.posting_weights: dict[str, np.ndarray] = {}
         self.document_norms: np.ndarray | None = None
 
     def fit(self, normalized_names: list[str]) -> None:
@@ -67,6 +69,14 @@ class CharTfidfIndex:
                 for gram, weight in weighted.items():
                     posting_lists[gram].append((b_index, weight / norm))
         self.postings = dict(posting_lists)
+        self.posting_ids = {
+            gram: np.asarray([item[0] for item in values], dtype=np.int32)
+            for gram, values in self.postings.items()
+        }
+        self.posting_weights = {
+            gram: np.asarray([item[1] for item in values], dtype=np.float64)
+            for gram, values in self.postings.items()
+        }
         self.document_norms = norms
 
     def query(self, name: str, threshold: float = 0.0) -> list[tuple[int, float]]:
@@ -89,6 +99,30 @@ class CharTfidfIndex:
         if threshold <= 0:
             return list(scores.items())
         return [(b_index, score) for b_index, score in scores.items() if score >= threshold]
+
+    def query_topk(self, name: str, top_k: int) -> list[tuple[int, float]]:
+        """Vectorized bounded query used when only the best neighbors matter."""
+        counts = char_ngrams(name, self.min_n, self.max_n)
+        if not counts:
+            return []
+        weighted = {
+            gram: (1.0 + math.log(count)) * self.idf[gram]
+            for gram, count in counts.items()
+            if gram in self.idf
+        }
+        query_norm = math.sqrt(sum(weight * weight for weight in weighted.values()))
+        if not query_norm:
+            return []
+        scores = np.zeros(self.n_documents, dtype=np.float64)
+        for gram, weight in weighted.items():
+            ids = self.posting_ids.get(gram)
+            if ids is not None:
+                np.add.at(scores, ids, (weight / query_norm) * self.posting_weights[gram])
+        nonzero = np.flatnonzero(scores)
+        if len(nonzero) > top_k:
+            keep = np.argpartition(scores[nonzero], -top_k)[-top_k:]
+            nonzero = nonzero[keep]
+        return [(int(b_index), float(scores[b_index])) for b_index in nonzero]
 
 
 def generate_char_candidates(
@@ -117,4 +151,34 @@ def generate_char_candidates(
         "candidate_count": float(len(candidates)),
         "query_shared_pair_count": float(shared_pair_count),
         "elapsed_seconds": elapsed,
+    }
+
+
+def top_char_candidates(
+    a_names: list[str],
+    index: CharTfidfIndex,
+    top_k: int = 100,
+) -> tuple[list[CandidateResult], dict[str, float]]:
+    """Keep only the top-k shared-name candidates per A row.
+
+    This is the bounded retrieval route used by the learned scorer. The
+    baseline deliberately keeps every pair above its decision threshold.
+    """
+    started = time.perf_counter()
+    candidates: list[CandidateResult] = []
+    shared_pair_count = 0
+    nonempty_queries = 0
+    for a_index, name in enumerate(a_names):
+        matches = index.query_topk(name, top_k=top_k)
+        shared_pair_count += len(matches)
+        if name:
+            nonempty_queries += 1
+        matches.sort(key=lambda item: item[1], reverse=True)
+        candidates.extend(CandidateResult(a_index, b_index, score) for b_index, score in matches)
+    return candidates, {
+        "query_count": float(len(a_names)),
+        "nonempty_query_count": float(nonempty_queries),
+        "candidate_count": float(len(candidates)),
+        "query_shared_pair_count": float(shared_pair_count),
+        "elapsed_seconds": time.perf_counter() - started,
     }

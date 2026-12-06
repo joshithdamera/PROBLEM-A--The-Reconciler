@@ -3,3 +3,8 @@ __pycache__/
 matches*.csv
 baseline_profile.json
 profile*.json
+pipeline_profile.json
+hybrid_profile.json
+error_analysis_profile.json
+hybrid_cv_top20.json
+hybrid_model_top20.json

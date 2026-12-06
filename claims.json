@@ -1,0 +1,6 @@
+{
+  "expected_precision": 0.89,
+  "expected_recall": 0.75,
+  "expected_f1": 0.82,
+  "how_you_measured": "Estimated with five-fold cross-validation grouped by A record_id on the 2,500-row sample, using the hybrid top-20 character and structured candidate routes, ten hard negatives per sampled A row, and a NumPy logistic scorer. The out-of-fold result was precision 0.8902, recall 0.7520, and F1 0.8153; candidate-generation recall was measured separately at 95.33%."
+}
