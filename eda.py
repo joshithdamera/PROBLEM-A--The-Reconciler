@@ -20,11 +20,13 @@ import csv
 import math
 import re
 import statistics
+import sys
 import unicodedata
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from pathlib import Path
 
+from evaluation_guard import assert_dev_key
 
 REGISTER_FIELDS = [
     "record_id",
@@ -123,6 +125,8 @@ MONTHS = {
 
 
 def read_csv(path: Path, expected_fields: list[str]) -> list[dict[str, str]]:
+    if expected_fields == KEY_FIELDS:
+        assert_dev_key(path, purpose="EDA")
     with path.open("r", newline="", encoding="utf-8-sig") as handle:
         reader = csv.DictReader(handle)
         fields = reader.fieldnames or []
@@ -785,9 +789,13 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=Path("EDA_REPORT.md"))
     args = parser.parse_args()
 
-    a_rows = read_csv(args.a, REGISTER_FIELDS)
-    b_rows = read_csv(args.b, REGISTER_FIELDS)
-    key_rows = read_csv(args.key, KEY_FIELDS)
+    try:
+        a_rows = read_csv(args.a, REGISTER_FIELDS)
+        b_rows = read_csv(args.b, REGISTER_FIELDS)
+        key_rows = read_csv(args.key, KEY_FIELDS)
+    except (OSError, PermissionError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     a_by_id = {row["record_id"]: row for row in a_rows}
     b_by_id = {row["record_id"]: row for row in b_rows}
     if len(a_by_id) != len(a_rows) or len(b_by_id) != len(b_rows):

@@ -1,0 +1,125 @@
+{
+  "dev_a_rows": 1800,
+  "files": {
+    "dev_key": "dev_key.csv",
+    "locked_holdout_ids": "locked_holdout_ids.txt",
+    "split": "evaluation_split.csv"
+  },
+  "holdout_ids_sha256": "743cf9fcf8e0f5b7996b35b89b14afbddc2117cff31a943b9bbf84871e97b7a5",
+  "locked_holdout_a_rows": 700,
+  "sample_a_rows": 2500,
+  "seed": 20261206,
+  "strata": {
+    "(missing)|matched": {
+      "dev": 85,
+      "holdout": 33,
+      "total": 118
+    },
+    "(missing)|unmatched": {
+      "dev": 64,
+      "holdout": 25,
+      "total": 89
+    },
+    "AE|matched": {
+      "dev": 114,
+      "holdout": 45,
+      "total": 159
+    },
+    "AE|unmatched": {
+      "dev": 63,
+      "holdout": 24,
+      "total": 87
+    },
+    "BR|matched": {
+      "dev": 104,
+      "holdout": 40,
+      "total": 144
+    },
+    "BR|unmatched": {
+      "dev": 54,
+      "holdout": 21,
+      "total": 75
+    },
+    "DE|matched": {
+      "dev": 108,
+      "holdout": 42,
+      "total": 150
+    },
+    "DE|unmatched": {
+      "dev": 55,
+      "holdout": 21,
+      "total": 76
+    },
+    "FR|matched": {
+      "dev": 96,
+      "holdout": 37,
+      "total": 133
+    },
+    "FR|unmatched": {
+      "dev": 57,
+      "holdout": 22,
+      "total": 79
+    },
+    "GB|matched": {
+      "dev": 95,
+      "holdout": 37,
+      "total": 132
+    },
+    "GB|unmatched": {
+      "dev": 51,
+      "holdout": 20,
+      "total": 71
+    },
+    "IN|matched": {
+      "dev": 101,
+      "holdout": 39,
+      "total": 140
+    },
+    "IN|unmatched": {
+      "dev": 58,
+      "holdout": 23,
+      "total": 81
+    },
+    "JP|matched": {
+      "dev": 107,
+      "holdout": 42,
+      "total": 149
+    },
+    "JP|unmatched": {
+      "dev": 64,
+      "holdout": 25,
+      "total": 89
+    },
+    "NL|matched": {
+      "dev": 96,
+      "holdout": 38,
+      "total": 134
+    },
+    "NL|unmatched": {
+      "dev": 63,
+      "holdout": 24,
+      "total": 87
+    },
+    "SG|matched": {
+      "dev": 120,
+      "holdout": 47,
+      "total": 167
+    },
+    "SG|unmatched": {
+      "dev": 71,
+      "holdout": 27,
+      "total": 98
+    },
+    "US|matched": {
+      "dev": 111,
+      "holdout": 43,
+      "total": 154
+    },
+    "US|unmatched": {
+      "dev": 63,
+      "holdout": 25,
+      "total": 88
+    }
+  },
+  "target_holdout_a_rows": 700
+}

@@ -6,12 +6,14 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import sys
 import time
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 
+from evaluation_guard import assert_dev_key
 from matcher.candidates import CharTfidfIndex
 from matcher.features import FEATURE_NAMES, make_feature_matrix
 from matcher.hybrid import hybrid_candidates
@@ -28,6 +30,7 @@ def read_register(path: Path) -> list[dict[str, str]]:
 
 
 def read_key(path: Path) -> tuple[set[str], set[tuple[str, str]]]:
+    assert_dev_key(path, purpose="training")
     sample, pairs = set(), set()
     with path.open("r", newline="", encoding="utf-8-sig") as handle:
         for row in csv.DictReader(handle):
@@ -160,7 +163,11 @@ def main() -> int:
     parser.add_argument("--model-out", type=Path, default=Path("hybrid_model.json"))
     parser.add_argument("--report", type=Path, default=Path("hybrid_cv_report.json"))
     args = parser.parse_args()
-    run(args)
+    try:
+        run(args)
+    except (OSError, PermissionError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     return 0
 
 

@@ -7,10 +7,12 @@ import argparse
 import csv
 import json
 import re
+import sys
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from evaluation_guard import assert_dev_key
 from matcher.candidates import CharTfidfIndex
 from matcher.normalize import normalize_name
 
@@ -34,6 +36,8 @@ def read_register(path: Path) -> list[dict[str, str]]:
 
 
 def read_pairs(path: Path, header: bool = False) -> set[tuple[str, str]]:
+    if header:
+        assert_dev_key(path, purpose="error-analysis")
     result: set[tuple[str, str]] = set()
     with path.open("r", newline="", encoding="utf-8-sig") as handle:
         for line_no, row in enumerate(csv.reader(handle), 1):
@@ -316,7 +320,11 @@ def main() -> int:
     parser.add_argument("--profile", type=Path, default=Path("error_analysis_profile.json"))
     parser.add_argument("--example-count", type=int, default=50)
     args = parser.parse_args()
-    run(args)
+    try:
+        run(args)
+    except (OSError, PermissionError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     return 0
 
 
