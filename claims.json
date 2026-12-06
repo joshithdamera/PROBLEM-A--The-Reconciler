@@ -1,6 +1,6 @@
 {
-  "expected_precision": 0.94,
-  "expected_recall": 0.69,
-  "expected_f1": 0.80,
-  "how_you_measured": "Estimated with five-fold cross-validation grouped by A record_id on the 2,500-row sample, using top-20 character retrieval restricted to eight rare query grams, the exact jurisdiction-city-year block, ten hard negatives per sampled A row, and a NumPy logistic scorer. The out-of-fold result was precision 0.9389, recall 0.6901, and F1 0.7955 at threshold 0.970; candidate-generation recall was measured separately at 93.81%."
+  "expected_precision": 0.90,
+  "expected_recall": 0.66,
+  "expected_f1": 0.76,
+  "how_you_measured": "Measured on sample_key restricted to its 2,500 A rows with five-fold out-of-fold evaluation grouped by A record_id: all pairs for an A stayed in one fold, and hard negatives were drawn only from training A rows, avoiding leakage across A entities. The sample cannot establish precision on unmatched A rows outside the sampled population, precision and recall under a different match prevalence, or B-side-only noise and duplicate pressure in the unseen file pair; it also cannot validate the synthetic stress perturbations as ground truth. I conservatively adjusted the out-of-fold estimate downward for this unseen-data gap, using expected precision 0.90, recall 0.66, and F1 0.76 rather than reporting the best-case CV number."
 }
