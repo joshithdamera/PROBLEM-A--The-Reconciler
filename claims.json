@@ -1,6 +1,6 @@
 {
-  "expected_precision": 0.90,
-  "expected_recall": 0.66,
-  "expected_f1": 0.76,
-  "how_you_measured": "Measured on sample_key restricted to its 2,500 A rows with five-fold out-of-fold evaluation grouped by A record_id: all pairs for an A stayed in one fold, and hard negatives were drawn only from training A rows, avoiding leakage across A entities. The sample cannot establish precision on unmatched A rows outside the sampled population, precision and recall under a different match prevalence, or B-side-only noise and duplicate pressure in the unseen file pair; it also cannot validate the synthetic stress perturbations as ground truth. I conservatively adjusted the out-of-fold estimate downward for this unseen-data gap, using expected precision 0.90, recall 0.66, and F1 0.76 rather than reporting the best-case CV number."
+  "expected_precision": 0.84,
+  "expected_recall": 0.75,
+  "expected_f1": 0.80,
+  "how_you_measured": "The fixed split contains 1,800 DEV A rows and a locked 700-A-row holdout, stratified by jurisdiction and matched/unmatched status with seed 20261206. All route, normalization, feature, model, and threshold choices were made on DEV using 5-fold x 3-repeat grouped CV by A record_id; learned rules were fitted inside each training fold and metrics use 10,000 A-row bootstrap replicates for 95% percentile CIs. The frozen final run was evaluated once on the holdout: precision 0.8620 [0.8200, 0.9016], recall 0.7739 [0.7352, 0.8120], and F1 0.8156 [0.7860, 0.8450]. Expected values are conservative midpoint shrinkage of each holdout point estimate toward its lower CI bound: 0.84 precision, 0.75 recall, and 0.80 F1. The sample cannot establish precision on unmatched-A rows outside the labeled population, B-side-only noise or duplicate pressure, or behavior for jurisdictions and noise patterns that differ in the hidden data; the holdout was not used for retuning."
 }

@@ -1,0 +1,60 @@
+{
+  "bootstrap_replicates": 10000,
+  "bootstrap_resampling_unit": "A record_id, preserving all pairs for sampled A",
+  "dev_cv_metrics": {
+    "f1": {
+      "ci95": [
+        0.8251421902627689,
+        0.8608186848651602
+      ],
+      "value": 0.8439716312056739
+    },
+    "precision": {
+      "ci95": [
+        0.8687580148083959,
+        0.914122742506051
+      ],
+      "value": 0.8922211808809747
+    },
+    "recall": {
+      "ci95": [
+        0.7771942470948476,
+        0.8231918278176501
+      ],
+      "value": 0.80067283431455
+    }
+  },
+  "evaluation": "one-time locked holdout",
+  "frozen_threshold": 0.97,
+  "gap_f1_points_holdout_minus_dev": -2.8393166142672843,
+  "holdout_a_rows": 700,
+  "holdout_metrics": {
+    "a_rows": 700,
+    "f1": {
+      "ci95": [
+        0.7860462497381102,
+        0.8450065050052401
+      ],
+      "value": 0.815578465063001
+    },
+    "precision": {
+      "ci95": [
+        0.8200432025893841,
+        0.9015565276480081
+      ],
+      "value": 0.8619854721549637
+    },
+    "predicted_pairs": 413,
+    "recall": {
+      "ci95": [
+        0.7352297592997812,
+        0.8119686800894854
+      ],
+      "value": 0.7739130434782608
+    },
+    "true_pairs": 460
+  },
+  "holdout_predictions": 413,
+  "holdout_true_pairs": 460,
+  "retuned_on_holdout": false
+}

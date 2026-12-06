@@ -1,0 +1,38 @@
+{
+  "learned_pairs": [
+    ["limited", "ltd", 57],
+    ["ltd", "limited", 30],
+    ["international", "intl", 21],
+    ["private", "pvt", 18],
+    ["corporation", "corp", 14]
+  ],
+  "positive_pairs": 1189,
+  "suffix_tokens": [
+    "ab", "ag", "anonima", "anonyme", "aps", "as", "beschrankter", "bv", "co", "company", "corp", "corporation", "eurl", "fzc", "fzco", "fze", "gesellschaft", "gmbh", "haftung", "inc", "incorporated", "jsc", "kk", "liability", "limited", "llc", "ltd", "ltda", "mit", "nv", "oy", "oyj", "plc", "private", "pte", "pvt", "sa", "sarl", "sas", "sasu", "sociedad", "sociedade", "societe", "spa"
+  ],
+  "token_to_canonical": {
+    "bv": "besloten_vennootschap",
+    "co": "company",
+    "company": "company",
+    "corp": "corporation",
+    "corporation": "corporation",
+    "gmbh": "gesellschaft_mit_beschrankter_haftung",
+    "inc": "incorporated",
+    "incorp": "incorporated",
+    "incorporated": "incorporated",
+    "international": "intl",
+    "intl": "intl",
+    "kk": "kabushiki_kaisha",
+    "limited": "limited",
+    "ltd": "limited",
+    "ltda": "limited",
+    "llc": "limited_liability_company",
+    "nv": "naamloze_vennootschap",
+    "plc": "public_limited_company",
+    "private": "private",
+    "pvt": "private",
+    "sa": "societe_anonyme",
+    "sarl": "societe_a_responsabilite_limitee",
+    "sas": "societe_par_actions_simplifiee"
+  }
+}

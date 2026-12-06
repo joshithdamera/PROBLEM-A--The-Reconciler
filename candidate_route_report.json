@@ -1,0 +1,411 @@
+{
+  "budget_pass": true,
+  "budget_seconds": 12.0,
+  "current_candidate_stage_seconds": 2.40238624997437,
+  "current_route_seconds": 0.4680824590031989,
+  "dev_a_rows": 1800,
+  "dev_true_pairs": 1189,
+  "extended_candidate_stage_seconds": 5.754550832964014,
+  "extended_delta_over_current_route": 3.3521645829896443,
+  "extended_route_stage_seconds": 3.820247041992843,
+  "full_experiment_seconds": 9.40947795799002,
+  "leave_one_out": {
+    "adaptive_topk": {
+      "candidate_pairs_without": 546969,
+      "recall_lost": 0.0008410428931875525,
+      "recall_without": 0.975609756097561
+    },
+    "current": {
+      "candidate_pairs_without": 581911,
+      "recall_lost": 0.0,
+      "recall_without": 0.9764507989907485
+    },
+    "empty_jurisdiction_city_year": {
+      "candidate_pairs_without": 582717,
+      "recall_lost": 0.0,
+      "recall_without": 0.9764507989907485
+    },
+    "jurisdiction_city": {
+      "candidate_pairs_without": 405506,
+      "recall_lost": 0.00672834314550042,
+      "recall_without": 0.9697224558452481
+    },
+    "jurisdiction_prefix": {
+      "candidate_pairs_without": 481514,
+      "recall_lost": 0.002523128679562658,
+      "recall_without": 0.9739276703111859
+    },
+    "jurisdiction_year": {
+      "candidate_pairs_without": 549037,
+      "recall_lost": 0.008410428931875526,
+      "recall_without": 0.968040370058873
+    },
+    "rare_token": {
+      "candidate_pairs_without": 499498,
+      "recall_lost": 0.0,
+      "recall_without": 0.9764507989907485
+    },
+    "registry_ref": {
+      "candidate_pairs_without": 582761,
+      "recall_lost": 0.00336417157275021,
+      "recall_without": 0.9730866274179983
+    }
+  },
+  "missed_by_noise_type": {
+    "missing_name": 3,
+    "transliteration_or_other": 25
+  },
+  "missed_examples": {
+    "missing_name": [
+      {
+        "a_id": "A020485",
+        "a_name": "Arell  vOerseas Minerals LLC",
+        "b_id": "B035910",
+        "b_name": ""
+      },
+      {
+        "a_id": "A042337",
+        "a_name": "",
+        "b_id": "B000942",
+        "b_name": "LORIND EXPORTS MOTORS LIMITED"
+      },
+      {
+        "a_id": "A043956",
+        "a_name": "Bharara Glass Private Limited",
+        "b_id": "B007623",
+        "b_name": ""
+      }
+    ],
+    "transliteration_or_other": [
+      {
+        "a_id": "A000935",
+        "a_name": "Eriesh & Co Solutions FZE",
+        "b_id": "B028416",
+        "b_name": "Ulmura Fisheries Fze"
+      },
+      {
+        "a_id": "A005828",
+        "a_name": "Maplecroft Alloys Pte Limited",
+        "b_id": "B005315",
+        "b_name": "Stonebridge & Co Shipping Pte Limited"
+      },
+      {
+        "a_id": "A010547",
+        "a_name": "Lakshmi Exports Pharmaceuticals SARL",
+        "b_id": "B000132",
+        "b_name": "Lorard Group Pigments SARL"
+      },
+      {
+        "a_id": "A012232",
+        "a_name": "Fulcrum Allied Holdings SA",
+        "b_id": "B030534",
+        "b_name": "Pelzon Allied Cables S.A."
+      },
+      {
+        "a_id": "A013221",
+        "a_name": "Chitzon Allied Agro SARL",
+        "b_id": "B015212",
+        "b_name": "Yorzon Intl. Infrastructure SARL"
+      },
+      {
+        "a_id": "A013892",
+        "a_name": "Belust Imports Fasteners SA",
+        "b_id": "B043586",
+        "b_name": "Bharith O/S Seeds S.A."
+      },
+      {
+        "a_id": "A015200",
+        "a_name": "Quinoss Intl. Pigments SA",
+        "b_id": "B035561",
+        "b_name": "Ithan Global Seeds SA"
+      },
+      {
+        "a_id": "A015338",
+        "a_name": "Erizon and Sons Alloys KK",
+        "b_id": "B049869",
+        "b_name": "Toravi United Solutions KK"
+      },
+      {
+        "a_id": "A017061",
+        "a_name": "Torzon Exports Fisheries N.V.",
+        "b_id": "B044980",
+        "b_name": "Mortise Group Agro N.V."
+      },
+      {
+        "a_id": "A017527",
+        "a_name": "Ithoss Overseas Cement PTE LTD",
+        "b_id": "B020904",
+        "b_name": "Bharwan Group Metals Pte Ltd"
+      },
+      {
+        "a_id": "A017976",
+        "a_name": "lintel & co holdings n.v.",
+        "b_id": "B041470",
+        "b_name": "Noryer Overseas Trading N.V."
+      },
+      {
+        "a_id": "A022282",
+        "a_name": "Fennel Overseas Holdings Private Limited",
+        "b_id": "B049507",
+        "b_name": "Zenith  Resins Private Limited"
+      },
+      {
+        "a_id": "A023981",
+        "a_name": "Ulmuna Imports Finance Pte .Ltd.",
+        "b_id": "B047122",
+        "b_name": "Tessera  Glass Pte. Ltd."
+      },
+      {
+        "a_id": "A024724",
+        "a_name": "Galara and Co Timber Pte Ltd",
+        "b_id": "B008326",
+        "b_name": "Quoin International Timber Pte Limited"
+      },
+      {
+        "a_id": "A025120",
+        "a_name": "Xanzon Metals KK",
+        "b_id": "B007508",
+        "b_name": "Harbour Imports Agro K.K."
+      },
+      {
+        "a_id": "A025372",
+        "a_name": "BHAROSS GLOBAL TECHNOLOGIES S.A",
+        "b_id": "B049275",
+        "b_name": "Peregrine Allied Pigments SA"
+      },
+      {
+        "a_id": "A027196",
+        "a_name": "Yorika & Co Steel N.V.",
+        "b_id": "B027036",
+        "b_name": "Northgate National Seeds N.V."
+      },
+      {
+        "a_id": "A029226",
+        "a_name": "Peleen  International Fisheries Pvt Ltd",
+        "b_id": "B044078",
+        "b_name": "Lorith & Co Capital Private Limited"
+      },
+      {
+        "a_id": "A033134",
+        "a_name": "Joross Exports Seeds Limited",
+        "b_id": "B040530",
+        "b_name": "Clearwater Imports Forgings Limited"
+      },
+      {
+        "a_id": "A033272",
+        "a_name": "RAVZON ENGINEERING FZE",
+        "b_id": "B007459",
+        "b_name": "Helios Exorts Engg FZE"
+      },
+      {
+        "a_id": "A034502",
+        "a_name": "Prasan and Sons Castings Ltda.",
+        "b_id": "B033397",
+        "b_name": "Borealis National Engg Ltda"
+      },
+      {
+        "a_id": "A035611",
+        "a_name": "Coryx Resins LLC",
+        "b_id": "B041884",
+        "b_name": "Aruna Allied Castings LLC"
+      },
+      {
+        "a_id": "A038372",
+        "a_name": "Devaraj and Sons Cement SA",
+        "b_id": "B044298",
+        "b_name": "Torika National Steel SA"
+      },
+      {
+        "a_id": "A044767",
+        "a_name": "Lumen Global Agro Private Limited",
+        "b_id": "B016908",
+        "b_name": "Prasan Group Motors Private Limited"
+      },
+      {
+        "a_id": "A046696",
+        "a_name": "Bharan Granite Private Limited",
+        "b_id": "B006954",
+        "b_name": "Quineen United Elec. Private Limited"
+      }
+    ]
+  },
+  "missed_true_pairs": 28,
+  "route_configuration": {
+    "adaptive_topk": {
+      "expanded_top_k": 100,
+      "low_score_threshold": 0.85,
+      "max_query_terms": 8
+    },
+    "rare_token": {
+      "max_candidates_per_a": 250,
+      "max_query_tokens": 8,
+      "posting_cap": 250
+    },
+    "registry_ref": {
+      "max_postings": 100
+    },
+    "relaxed_blocks": {
+      "first_token_prefix_width": 3,
+      "max_block_size": 500
+    }
+  },
+  "routes": {
+    "adaptive_topk": {
+      "added_recall_vs_current": 0.010933557611438183,
+      "added_true_pairs_vs_current": 13,
+      "candidate_pairs": 169846,
+      "elapsed_seconds": 0.5097135829855688,
+      "mean_candidates_per_a": 94.35888888888888,
+      "profile": {
+        "best_score_mean": 0.5838064709077265,
+        "best_score_min": 0.0,
+        "expanded_a_rows": 1706,
+        "expanded_top_k": 100,
+        "low_score_threshold": 0.85
+      },
+      "recall": 0.8528174936921783,
+      "true_pairs_reached": 1014
+    },
+    "current": {
+      "added_recall_vs_current": 0.0,
+      "added_true_pairs_vs_current": 0,
+      "candidate_pairs": 41172,
+      "elapsed_seconds": 0.4680824590031989,
+      "mean_candidates_per_a": 22.873333333333335,
+      "profile": {
+        "block_route_count": 1.0,
+        "candidate_count": 41172.0,
+        "elapsed_seconds": 0.2950802499544807,
+        "max_query_terms": 8.0,
+        "nonempty_query_count": 1793.0,
+        "query_count": 1800.0,
+        "query_shared_pair_count": 35860.0,
+        "structured_candidate_count": 5312.0
+      },
+      "recall": 0.9411269974768713,
+      "true_pairs_reached": 1119
+    },
+    "empty_jurisdiction_city_year": {
+      "added_recall_vs_current": 0.0008410428931875525,
+      "added_true_pairs_vs_current": 1,
+      "candidate_pairs": 52,
+      "elapsed_seconds": 0.46748158300761133,
+      "mean_candidates_per_a": 0.028888888888888888,
+      "profile": {
+        "block_count": 1513,
+        "max_block_size": 500,
+        "skipped_large_a_blocks": 0,
+        "used_a_blocks": 35
+      },
+      "recall": 0.00336417157275021,
+      "true_pairs_reached": 4
+    },
+    "jurisdiction_city": {
+      "added_recall_vs_current": 0.007569386038687973,
+      "added_true_pairs_vs_current": 9,
+      "candidate_pairs": 181775,
+      "elapsed_seconds": 0.5199624159722589,
+      "mean_candidates_per_a": 100.98611111111111,
+      "profile": {
+        "block_count": 234,
+        "max_block_size": 500,
+        "skipped_large_a_blocks": 708,
+        "used_a_blocks": 592
+      },
+      "recall": 0.17325483599663583,
+      "true_pairs_reached": 206
+    },
+    "jurisdiction_prefix": {
+      "added_recall_vs_current": 0.010933557611438183,
+      "added_true_pairs_vs_current": 13,
+      "candidate_pairs": 123247,
+      "elapsed_seconds": 0.506045666988939,
+      "mean_candidates_per_a": 68.47055555555555,
+      "profile": {
+        "block_count": 1488,
+        "max_block_size": 500,
+        "skipped_large_a_blocks": 0,
+        "used_a_blocks": 1640
+      },
+      "recall": 0.8015138772077376,
+      "true_pairs_reached": 953
+    },
+    "jurisdiction_year": {
+      "added_recall_vs_current": 0.01345668629100084,
+      "added_true_pairs_vs_current": 16,
+      "candidate_pairs": 40000,
+      "elapsed_seconds": 0.48428129201056436,
+      "mean_candidates_per_a": 22.22222222222222,
+      "profile": {
+        "block_count": 710,
+        "max_block_size": 500,
+        "skipped_large_a_blocks": 0,
+        "used_a_blocks": 994
+      },
+      "recall": 0.31791421362489486,
+      "true_pairs_reached": 378
+    },
+    "rare_token": {
+      "added_recall_vs_current": 0.010092514718250631,
+      "added_true_pairs_vs_current": 12,
+      "candidate_pairs": 215250,
+      "elapsed_seconds": 0.7312988339690492,
+      "mean_candidates_per_a": 119.58333333333333,
+      "profile": {
+        "fit_seconds": 0.5221695830114186,
+        "indexed_tokens": 2274,
+        "max_candidates_per_a": 250,
+        "max_query_tokens": 8,
+        "nonempty_a_queries": 1782,
+        "posting_cap": 250
+      },
+      "recall": 0.9234650967199327,
+      "true_pairs_reached": 1098
+    },
+    "registry_ref": {
+      "added_recall_vs_current": 0.005887300252312868,
+      "added_true_pairs_vs_current": 7,
+      "candidate_pairs": 101,
+      "elapsed_seconds": 0.052011916995979846,
+      "mean_candidates_per_a": 0.05611111111111111,
+      "profile": {
+        "b_keys": 13710,
+        "max_postings": 100,
+        "relation": {
+          "agreement": 1.0,
+          "enabled": true,
+          "evaluations": [
+            [
+              0.0,
+              101,
+              "normalized_exact"
+            ],
+            [
+              1.0,
+              101,
+              "strip_leading_letters"
+            ],
+            [
+              1.0,
+              101,
+              "digits_only"
+            ]
+          ],
+          "support": 101,
+          "transform": "strip_leading_letters"
+        },
+        "skipped_large_a_postings": 0
+      },
+      "recall": 0.08494533221194281,
+      "true_pairs_reached": 101
+    }
+  },
+  "shared_char_index_seconds": 1.934303790971171,
+  "union": {
+    "candidate_pairs": 582765,
+    "elapsed_seconds": 3.820247041992843,
+    "mean_candidates_per_a": 323.7583333333333,
+    "recall": 0.9764507989907485,
+    "true_pairs_reached": 1161
+  }
+}

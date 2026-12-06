@@ -1,0 +1,74 @@
+{
+  "50k": {
+    "byte_identical": true,
+    "median_seconds": 49.895246291998774,
+    "worst_seconds": 62.238870374974795
+  },
+  "80k": {
+    "byte_identical": true,
+    "median_seconds": 75.18557954102289,
+    "worst_seconds": 83.90291437500855
+  },
+  "docker_available": false,
+  "platform": "Darwin",
+  "results": {
+    "50k": [
+      {
+        "pinning": "unavailable",
+        "seconds": 62.238870374974795,
+        "sha256": "978072da1b09f4b2b046eceea60153dedfe65fb02e969c40f1671d00dda9c2e9",
+        "threads_requested": "1"
+      },
+      {
+        "pinning": "unavailable",
+        "seconds": 45.5054180000443,
+        "sha256": "978072da1b09f4b2b046eceea60153dedfe65fb02e969c40f1671d00dda9c2e9",
+        "threads_requested": "1"
+      },
+      {
+        "pinning": "unavailable",
+        "seconds": 46.555939957965165,
+        "sha256": "978072da1b09f4b2b046eceea60153dedfe65fb02e969c40f1671d00dda9c2e9",
+        "threads_requested": "1"
+      },
+      {
+        "pinning": "unavailable",
+        "seconds": 49.895246291998774,
+        "sha256": "978072da1b09f4b2b046eceea60153dedfe65fb02e969c40f1671d00dda9c2e9",
+        "threads_requested": "1"
+      },
+      {
+        "pinning": "unavailable",
+        "seconds": 50.00369129201863,
+        "sha256": "978072da1b09f4b2b046eceea60153dedfe65fb02e969c40f1671d00dda9c2e9",
+        "threads_requested": "1"
+      }
+    ],
+    "80k": [
+      {
+        "pinning": "unavailable",
+        "seconds": 75.18557954102289,
+        "sha256": "f38ec86710dfe0d769aefe07dd355748f4229acb1526527c635e33949db231b9",
+        "threads_requested": "1"
+      },
+      {
+        "pinning": "unavailable",
+        "seconds": 83.90291437500855,
+        "sha256": "f38ec86710dfe0d769aefe07dd355748f4229acb1526527c635e33949db231b9",
+        "threads_requested": "1"
+      },
+      {
+        "pinning": "unavailable",
+        "seconds": 74.4545269170194,
+        "sha256": "f38ec86710dfe0d769aefe07dd355748f4229acb1526527c635e33949db231b9",
+        "threads_requested": "1"
+      }
+    ]
+  },
+  "run_sh_forces_threads": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "taskset_available": false
+}

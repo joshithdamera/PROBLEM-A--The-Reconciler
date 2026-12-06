@@ -1,3 +1,3 @@
 """Baseline offline company-record matcher."""
 
-__version__ = "0.1.0-baseline"
+__version__ = "0.2.0"

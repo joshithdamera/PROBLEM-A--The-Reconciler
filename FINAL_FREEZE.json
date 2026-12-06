@@ -1,0 +1,23 @@
+{
+  "threshold": 0.97,
+  "top_k": 20,
+  "max_query_terms": 8,
+  "candidate_set_context_features": false,
+  "relative_threshold": false,
+  "global_one_to_one_assignment": false,
+  "holdout_evaluation_status": "evaluated_once_without_retuning",
+  "sha256": {
+    "run.sh": "a01202e43a65e770f6a7025165ec9aa1b8e26f5cedec34407e7f8d939cf586c0",
+    "run.py": "121419f7efe01da4d7da6ca30d5aac9d7831dbd2c727667e7e587a91f80485a5",
+    "matcher/candidates.py": "8ce5ac4c5c3133017bd4b8c4055dbfbdc00ed42eace0efd9fe67176cf09c0f75",
+    "matcher/features.py": "a4c475d63bededc50df06a7f8abc43db2693e0c688d9871e021bc8d28039b529",
+    "matcher/hybrid.py": "a0df1767c5e07dadb88d61dcf9f8d7e96ecf12c85aa343529954bef46396c593",
+    "matcher/model.py": "269b316133053f0b9e6205fc525f3a9a0eba2a01eba4c6404c53023c8d3c60f9",
+    "matcher/normalize.py": "f033027fecc6884bd3b7810b5d9009fd5ba57ddfc627c1d1817f7e03294ecb9e",
+    "matcher/normalize_variants.py": "f6db21649b53adc2ae47328ed4420aa676edff3c4c7f953ea9da770f348fc70b",
+    "matcher/variant_candidates.py": "c2d8e958a58dc6a2fbce919c3ff2522b71f68561c55ba4f01168e9ee35e71c47",
+    "matcher/variant_features.py": "ba8ed194f772ca8ce0e0c9719434c0ea3dd94b6f8978b1ff6b78aec864e66a03",
+    "hybrid_model.json": "9ec81f89a37a1ac48f209aa7d90b3c88e5a5cd3335f0588aca4670abf2e1ec24",
+    "normalization_rules.json": "c327ab73c0fb06fbbe922dbc3490ea5addc9b3e537ba3b1d875146ab191911a2"
+  }
+}

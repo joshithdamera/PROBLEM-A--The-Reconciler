@@ -1,4 +1,4 @@
-"""Sparse character TF-IDF candidate generation for the baseline."""
+"""Bounded sparse character TF-IDF candidate generation."""
 
 from __future__ import annotations
 
@@ -137,35 +137,6 @@ class CharTfidfIndex:
         return [(int(b_index), float(score)) for b_index, score in zip(nonzero, scores)]
 
 
-def generate_char_candidates(
-    a_names: list[str],
-    index: CharTfidfIndex,
-    threshold: float,
-) -> tuple[list[CandidateResult], dict[str, float]]:
-    """Generate all sparse char-TF-IDF pairs above threshold."""
-    started = time.perf_counter()
-    candidates: list[CandidateResult] = []
-    nonempty_queries = 0
-    shared_pair_count = 0
-    for a_index, name in enumerate(a_names):
-        matches = index.query(name, threshold=threshold)
-        if name:
-            nonempty_queries += 1
-        shared_pair_count += len(matches)
-        candidates.extend(
-            CandidateResult(a_index=a_index, b_index=b_index, cosine=score)
-            for b_index, score in matches
-        )
-    elapsed = time.perf_counter() - started
-    return candidates, {
-        "query_count": float(len(a_names)),
-        "nonempty_query_count": float(nonempty_queries),
-        "candidate_count": float(len(candidates)),
-        "query_shared_pair_count": float(shared_pair_count),
-        "elapsed_seconds": elapsed,
-    }
-
-
 def top_char_candidates(
     a_names: list[str],
     index: CharTfidfIndex,
@@ -174,8 +145,7 @@ def top_char_candidates(
 ) -> tuple[list[CandidateResult], dict[str, float]]:
     """Keep only the top-k shared-name candidates per A row.
 
-    This is the bounded retrieval route used by the learned scorer. The
-    baseline deliberately keeps every pair above its decision threshold.
+    This is the bounded retrieval route used by the learned scorer.
     """
     started = time.perf_counter()
     candidates: list[CandidateResult] = []

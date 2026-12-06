@@ -1,0 +1,996 @@
+{
+  "conditions": {
+    "baseline": {
+      "base_candidate_profile": {
+        "block_route_count": 1.0,
+        "candidate_count": 41172.0,
+        "elapsed_seconds": 0.27790279098553583,
+        "max_query_terms": 8.0,
+        "nonempty_query_count": 1793.0,
+        "query_count": 1800.0,
+        "query_shared_pair_count": 35860.0,
+        "structured_candidate_count": 5312.0
+      },
+      "candidate_pairs_last_fold": 41172,
+      "candidate_recall_by_repeat": [
+        0.9411269974768713,
+        0.9411269974768713,
+        0.9411269974768713
+      ],
+      "candidate_recall_mean": 0.9411269974768713,
+      "condition": "baseline",
+      "decision": "BASELINE",
+      "f1_delta_points": 0.0,
+      "feature_names": [
+        "cosine",
+        "cosine_squared",
+        "name_exact",
+        "token_jaccard",
+        "token_containment",
+        "token_count_gap",
+        "name_length_ratio",
+        "jurisdiction_agree",
+        "jurisdiction_conflict",
+        "jurisdiction_missing",
+        "city_agree",
+        "city_conflict",
+        "city_missing",
+        "year_agree",
+        "year_conflict",
+        "year_missing",
+        "registry_agree",
+        "registry_conflict",
+        "registry_missing",
+        "address_agree",
+        "address_conflict",
+        "address_missing"
+      ],
+      "folds": [
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 41172,
+          "condition": "baseline",
+          "fold": 0,
+          "repeat": 0,
+          "train_rows": 15170,
+          "valid_rows": 8525
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 41172,
+          "condition": "baseline",
+          "fold": 1,
+          "repeat": 0,
+          "train_rows": 15222,
+          "valid_rows": 8292
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 41172,
+          "condition": "baseline",
+          "fold": 2,
+          "repeat": 0,
+          "train_rows": 15250,
+          "valid_rows": 8042
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 41172,
+          "condition": "baseline",
+          "fold": 3,
+          "repeat": 0,
+          "train_rows": 15289,
+          "valid_rows": 8180
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 41172,
+          "condition": "baseline",
+          "fold": 4,
+          "repeat": 0,
+          "train_rows": 15337,
+          "valid_rows": 8133
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 41172,
+          "condition": "baseline",
+          "fold": 0,
+          "repeat": 1,
+          "train_rows": 15151,
+          "valid_rows": 8468
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 41172,
+          "condition": "baseline",
+          "fold": 1,
+          "repeat": 1,
+          "train_rows": 15242,
+          "valid_rows": 8250
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 41172,
+          "condition": "baseline",
+          "fold": 2,
+          "repeat": 1,
+          "train_rows": 15250,
+          "valid_rows": 8243
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 41172,
+          "condition": "baseline",
+          "fold": 3,
+          "repeat": 1,
+          "train_rows": 15283,
+          "valid_rows": 8264
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 41172,
+          "condition": "baseline",
+          "fold": 4,
+          "repeat": 1,
+          "train_rows": 15342,
+          "valid_rows": 7947
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 41172,
+          "condition": "baseline",
+          "fold": 0,
+          "repeat": 2,
+          "train_rows": 15158,
+          "valid_rows": 8359
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 41172,
+          "condition": "baseline",
+          "fold": 1,
+          "repeat": 2,
+          "train_rows": 15231,
+          "valid_rows": 8277
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 41172,
+          "condition": "baseline",
+          "fold": 2,
+          "repeat": 2,
+          "train_rows": 15241,
+          "valid_rows": 8313
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 41172,
+          "condition": "baseline",
+          "fold": 3,
+          "repeat": 2,
+          "train_rows": 15280,
+          "valid_rows": 8136
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 41172,
+          "condition": "baseline",
+          "fold": 4,
+          "repeat": 2,
+          "train_rows": 15358,
+          "valid_rows": 8087
+        }
+      ],
+      "learned_pairs_mean_per_fold": 0.0,
+      "metrics": {
+        "f1": {
+          "ci95": [
+            0.7743846911372555,
+            0.8135491865513083
+          ],
+          "value": 0.7947851279575083
+        },
+        "precision": {
+          "ci95": [
+            0.9129902986331507,
+            0.9527757612103613
+          ],
+          "value": 0.9331065759637188
+        },
+        "recall": {
+          "ci95": [
+            0.6648933852366151,
+            0.7184225844627491
+          ],
+          "value": 0.6921783010933558
+        }
+      },
+      "predicted_pairs": 882,
+      "repeat_f1_mean": 0.7918793308644171,
+      "repeat_metrics": [
+        {
+          "f1": 0.7864309603440038,
+          "precision": 0.9103982300884956,
+          "recall": 0.6921783010933558
+        },
+        {
+          "f1": 0.797080291970803,
+          "precision": 0.9457274826789839,
+          "recall": 0.6888141295206055
+        },
+        {
+          "f1": 0.7921267402784445,
+          "precision": 0.9228187919463087,
+          "recall": 0.6938603868797308
+        }
+      ],
+      "repeat_recall_mean": 0.6916176058312308,
+      "runtime_delta_seconds": 0.0,
+      "runtime_seconds": 32.0184511669795,
+      "transliteration_profile": {}
+    },
+    "combined": {
+      "base_candidate_profile": {
+        "block_route_count": 1.0,
+        "candidate_count": 41172.0,
+        "elapsed_seconds": 0.27793116599787027,
+        "max_query_terms": 8.0,
+        "nonempty_query_count": 1793.0,
+        "query_count": 1800.0,
+        "query_shared_pair_count": 35860.0,
+        "structured_candidate_count": 5312.0
+      },
+      "candidate_pairs_last_fold": 58758,
+      "candidate_recall_by_repeat": [
+        0.9495374264087468,
+        0.9495374264087468,
+        0.9495374264087468
+      ],
+      "candidate_recall_mean": 0.9495374264087468,
+      "condition": "combined",
+      "decision": "USE_ONE_PASS_BENCHMARK",
+      "f1_delta_points": 4.341115851464005,
+      "feature_names": [
+        "cosine",
+        "cosine_squared",
+        "name_exact",
+        "token_jaccard",
+        "token_containment",
+        "token_count_gap",
+        "name_length_ratio",
+        "jurisdiction_agree",
+        "jurisdiction_conflict",
+        "jurisdiction_missing",
+        "city_agree",
+        "city_conflict",
+        "city_missing",
+        "year_agree",
+        "year_conflict",
+        "year_missing",
+        "registry_agree",
+        "registry_conflict",
+        "registry_missing",
+        "address_agree",
+        "address_conflict",
+        "address_missing",
+        "suffix_exact",
+        "abbreviation_exact",
+        "acronym_exact",
+        "transliterated_exact",
+        "suffix_token_jaccard",
+        "abbreviation_token_jaccard",
+        "transliterated_token_jaccard",
+        "acronym_length_ratio",
+        "transliterated_cosine"
+      ],
+      "folds": [
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 58758,
+          "condition": "combined",
+          "fold": 0,
+          "repeat": 0,
+          "train_rows": 15177,
+          "valid_rows": 12106
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 58758,
+          "condition": "combined",
+          "fold": 1,
+          "repeat": 0,
+          "train_rows": 15231,
+          "valid_rows": 11850
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 58758,
+          "condition": "combined",
+          "fold": 2,
+          "repeat": 0,
+          "train_rows": 15259,
+          "valid_rows": 11578
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 58758,
+          "condition": "combined",
+          "fold": 3,
+          "repeat": 0,
+          "train_rows": 15296,
+          "valid_rows": 11734
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 58758,
+          "condition": "combined",
+          "fold": 4,
+          "repeat": 0,
+          "train_rows": 15345,
+          "valid_rows": 11490
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 58758,
+          "condition": "combined",
+          "fold": 0,
+          "repeat": 1,
+          "train_rows": 15160,
+          "valid_rows": 12054
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 58758,
+          "condition": "combined",
+          "fold": 1,
+          "repeat": 1,
+          "train_rows": 15248,
+          "valid_rows": 11859
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 58758,
+          "condition": "combined",
+          "fold": 2,
+          "repeat": 1,
+          "train_rows": 15258,
+          "valid_rows": 11853
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 58758,
+          "condition": "combined",
+          "fold": 3,
+          "repeat": 1,
+          "train_rows": 15293,
+          "valid_rows": 11650
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 58758,
+          "condition": "combined",
+          "fold": 4,
+          "repeat": 1,
+          "train_rows": 15349,
+          "valid_rows": 11342
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 58758,
+          "condition": "combined",
+          "fold": 0,
+          "repeat": 2,
+          "train_rows": 15166,
+          "valid_rows": 12066
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 58758,
+          "condition": "combined",
+          "fold": 1,
+          "repeat": 2,
+          "train_rows": 15238,
+          "valid_rows": 11832
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 58758,
+          "condition": "combined",
+          "fold": 2,
+          "repeat": 2,
+          "train_rows": 15249,
+          "valid_rows": 11799
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 58758,
+          "condition": "combined",
+          "fold": 3,
+          "repeat": 2,
+          "train_rows": 15288,
+          "valid_rows": 11636
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 58758,
+          "condition": "combined",
+          "fold": 4,
+          "repeat": 2,
+          "train_rows": 15367,
+          "valid_rows": 11425
+        }
+      ],
+      "learned_pairs_mean_per_fold": 5.066666666666666,
+      "metrics": {
+        "f1": {
+          "ci95": [
+            0.8192520616588227,
+            0.8556436515886298
+          ],
+          "value": 0.8381962864721484
+        },
+        "precision": {
+          "ci95": [
+            0.8600906516297064,
+            0.9068397458257434
+          ],
+          "value": 0.8835041938490215
+        },
+        "recall": {
+          "ci95": [
+            0.7742964882191371,
+            0.8187889667043133
+          ],
+          "value": 0.7973086627417998
+        }
+      },
+      "predicted_pairs": 1073,
+      "repeat_f1_mean": 0.8326370278407702,
+      "repeat_metrics": [
+        {
+          "f1": 0.8281591604722345,
+          "precision": 0.8624772313296903,
+          "recall": 0.7964676198486123
+        },
+        {
+          "f1": 0.835978835978836,
+          "precision": 0.8785912882298424,
+          "recall": 0.7973086627417998
+        },
+        {
+          "f1": 0.8337730870712401,
+          "precision": 0.8737327188940092,
+          "recall": 0.7973086627417998
+        }
+      ],
+      "repeat_recall_mean": 0.7970283151107372,
+      "runtime_delta_seconds": 86.13224275002722,
+      "runtime_seconds": 118.15069391700672,
+      "transliteration_profile": {
+        "candidate_count": 35563.0,
+        "elapsed_seconds": 5.519795750034973,
+        "nonempty_query_count": 1793.0,
+        "query_count": 1800.0,
+        "query_shared_pair_count": 35563.0,
+        "top_k": 20.0
+      }
+    },
+    "learned_variants": {
+      "base_candidate_profile": {
+        "block_route_count": 1.0,
+        "candidate_count": 41172.0,
+        "elapsed_seconds": 0.2862275000079535,
+        "max_query_terms": 8.0,
+        "nonempty_query_count": 1793.0,
+        "query_count": 1800.0,
+        "query_shared_pair_count": 35860.0,
+        "structured_candidate_count": 5312.0
+      },
+      "candidate_pairs_last_fold": 45756,
+      "candidate_recall_by_repeat": [
+        0.9495374264087468,
+        0.9495374264087468,
+        0.9495374264087468
+      ],
+      "candidate_recall_mean": 0.9495374264087468,
+      "condition": "learned_variants",
+      "decision": "USE_ONE_PASS_BENCHMARK",
+      "f1_delta_points": 4.918650324816554,
+      "feature_names": [
+        "cosine",
+        "cosine_squared",
+        "name_exact",
+        "token_jaccard",
+        "token_containment",
+        "token_count_gap",
+        "name_length_ratio",
+        "jurisdiction_agree",
+        "jurisdiction_conflict",
+        "jurisdiction_missing",
+        "city_agree",
+        "city_conflict",
+        "city_missing",
+        "year_agree",
+        "year_conflict",
+        "year_missing",
+        "registry_agree",
+        "registry_conflict",
+        "registry_missing",
+        "address_agree",
+        "address_conflict",
+        "address_missing",
+        "suffix_exact",
+        "abbreviation_exact",
+        "acronym_exact",
+        "suffix_token_jaccard",
+        "abbreviation_token_jaccard"
+      ],
+      "folds": [
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 45756,
+          "condition": "learned_variants",
+          "fold": 0,
+          "repeat": 0,
+          "train_rows": 15177,
+          "valid_rows": 9401
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 45756,
+          "condition": "learned_variants",
+          "fold": 1,
+          "repeat": 0,
+          "train_rows": 15231,
+          "valid_rows": 9187
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 45756,
+          "condition": "learned_variants",
+          "fold": 2,
+          "repeat": 0,
+          "train_rows": 15259,
+          "valid_rows": 8985
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 45756,
+          "condition": "learned_variants",
+          "fold": 3,
+          "repeat": 0,
+          "train_rows": 15296,
+          "valid_rows": 9162
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 45756,
+          "condition": "learned_variants",
+          "fold": 4,
+          "repeat": 0,
+          "train_rows": 15345,
+          "valid_rows": 9021
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 45756,
+          "condition": "learned_variants",
+          "fold": 0,
+          "repeat": 1,
+          "train_rows": 15160,
+          "valid_rows": 9424
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 45756,
+          "condition": "learned_variants",
+          "fold": 1,
+          "repeat": 1,
+          "train_rows": 15248,
+          "valid_rows": 9153
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 45756,
+          "condition": "learned_variants",
+          "fold": 2,
+          "repeat": 1,
+          "train_rows": 15258,
+          "valid_rows": 9211
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 45756,
+          "condition": "learned_variants",
+          "fold": 3,
+          "repeat": 1,
+          "train_rows": 15293,
+          "valid_rows": 9146
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 45756,
+          "condition": "learned_variants",
+          "fold": 4,
+          "repeat": 1,
+          "train_rows": 15349,
+          "valid_rows": 8822
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 45756,
+          "condition": "learned_variants",
+          "fold": 0,
+          "repeat": 2,
+          "train_rows": 15166,
+          "valid_rows": 9318
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 45756,
+          "condition": "learned_variants",
+          "fold": 1,
+          "repeat": 2,
+          "train_rows": 15238,
+          "valid_rows": 9216
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 45756,
+          "condition": "learned_variants",
+          "fold": 2,
+          "repeat": 2,
+          "train_rows": 15249,
+          "valid_rows": 9197
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 45756,
+          "condition": "learned_variants",
+          "fold": 3,
+          "repeat": 2,
+          "train_rows": 15288,
+          "valid_rows": 9038
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 45756,
+          "condition": "learned_variants",
+          "fold": 4,
+          "repeat": 2,
+          "train_rows": 15367,
+          "valid_rows": 8987
+        }
+      ],
+      "learned_pairs_mean_per_fold": 5.066666666666666,
+      "metrics": {
+        "f1": {
+          "ci95": [
+            0.8251421902627689,
+            0.8608186848651602
+          ],
+          "value": 0.8439716312056739
+        },
+        "precision": {
+          "ci95": [
+            0.8687580148083959,
+            0.914122742506051
+          ],
+          "value": 0.8922211808809747
+        },
+        "recall": {
+          "ci95": [
+            0.7771942470948476,
+            0.8231918278176501
+          ],
+          "value": 0.80067283431455
+        }
+      },
+      "predicted_pairs": 1067,
+      "repeat_f1_mean": 0.8418874934708093,
+      "repeat_metrics": [
+        {
+          "f1": 0.8407079646017699,
+          "precision": 0.8870214752567693,
+          "recall": 0.798990748528175
+        },
+        {
+          "f1": 0.8438743918620079,
+          "precision": 0.8899253731343284,
+          "recall": 0.8023549201009251
+        },
+        {
+          "f1": 0.84108012394865,
+          "precision": 0.8878504672897196,
+          "recall": 0.798990748528175
+        }
+      ],
+      "repeat_recall_mean": 0.8001121390524251,
+      "runtime_delta_seconds": 83.52826658304548,
+      "runtime_seconds": 115.54671775002498,
+      "transliteration_profile": {}
+    },
+    "transliteration": {
+      "base_candidate_profile": {
+        "block_route_count": 1.0,
+        "candidate_count": 41172.0,
+        "elapsed_seconds": 0.28178841702174395,
+        "max_query_terms": 8.0,
+        "nonempty_query_count": 1793.0,
+        "query_count": 1800.0,
+        "query_shared_pair_count": 35860.0,
+        "structured_candidate_count": 5312.0
+      },
+      "candidate_pairs_last_fold": 54200,
+      "candidate_recall_by_repeat": [
+        0.9428090832632464,
+        0.9428090832632464,
+        0.9428090832632464
+      ],
+      "candidate_recall_mean": 0.9428090832632464,
+      "condition": "transliteration",
+      "decision": "USE_ONE_PASS_BENCHMARK",
+      "f1_delta_points": 2.115755005413522,
+      "feature_names": [
+        "cosine",
+        "cosine_squared",
+        "name_exact",
+        "token_jaccard",
+        "token_containment",
+        "token_count_gap",
+        "name_length_ratio",
+        "jurisdiction_agree",
+        "jurisdiction_conflict",
+        "jurisdiction_missing",
+        "city_agree",
+        "city_conflict",
+        "city_missing",
+        "year_agree",
+        "year_conflict",
+        "year_missing",
+        "registry_agree",
+        "registry_conflict",
+        "registry_missing",
+        "address_agree",
+        "address_conflict",
+        "address_missing",
+        "transliterated_exact",
+        "transliterated_token_jaccard",
+        "acronym_length_ratio",
+        "transliterated_cosine"
+      ],
+      "folds": [
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 54200,
+          "condition": "transliteration",
+          "fold": 0,
+          "repeat": 0,
+          "train_rows": 15171,
+          "valid_rows": 11233
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 54200,
+          "condition": "transliteration",
+          "fold": 1,
+          "repeat": 0,
+          "train_rows": 15224,
+          "valid_rows": 10956
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 54200,
+          "condition": "transliteration",
+          "fold": 2,
+          "repeat": 0,
+          "train_rows": 15252,
+          "valid_rows": 10643
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 54200,
+          "condition": "transliteration",
+          "fold": 3,
+          "repeat": 0,
+          "train_rows": 15291,
+          "valid_rows": 10756
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 54200,
+          "condition": "transliteration",
+          "fold": 4,
+          "repeat": 0,
+          "train_rows": 15338,
+          "valid_rows": 10612
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 54200,
+          "condition": "transliteration",
+          "fold": 0,
+          "repeat": 1,
+          "train_rows": 15152,
+          "valid_rows": 11103
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 54200,
+          "condition": "transliteration",
+          "fold": 1,
+          "repeat": 1,
+          "train_rows": 15243,
+          "valid_rows": 10963
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 54200,
+          "condition": "transliteration",
+          "fold": 2,
+          "repeat": 1,
+          "train_rows": 15252,
+          "valid_rows": 10891
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 54200,
+          "condition": "transliteration",
+          "fold": 3,
+          "repeat": 1,
+          "train_rows": 15285,
+          "valid_rows": 10774
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 54200,
+          "condition": "transliteration",
+          "fold": 4,
+          "repeat": 1,
+          "train_rows": 15344,
+          "valid_rows": 10469
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 54200,
+          "condition": "transliteration",
+          "fold": 0,
+          "repeat": 2,
+          "train_rows": 15160,
+          "valid_rows": 11116
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 54200,
+          "condition": "transliteration",
+          "fold": 1,
+          "repeat": 2,
+          "train_rows": 15232,
+          "valid_rows": 10897
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 54200,
+          "condition": "transliteration",
+          "fold": 2,
+          "repeat": 2,
+          "train_rows": 15243,
+          "valid_rows": 10920
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 54200,
+          "condition": "transliteration",
+          "fold": 3,
+          "repeat": 2,
+          "train_rows": 15281,
+          "valid_rows": 10737
+        },
+        {
+          "candidate_a_rows": 1797,
+          "candidates": 54200,
+          "condition": "transliteration",
+          "fold": 4,
+          "repeat": 2,
+          "train_rows": 15360,
+          "valid_rows": 10530
+        }
+      ],
+      "learned_pairs_mean_per_fold": 0.0,
+      "metrics": {
+        "f1": {
+          "ci95": [
+            0.7954086186013897,
+            0.8337851916840308
+          ],
+          "value": 0.8159426780116436
+        },
+        "precision": {
+          "ci95": [
+            0.8423990649254934,
+            0.8972607912924719
+          ],
+          "value": 0.8726053639846744
+        },
+        "recall": {
+          "ci95": [
+            0.7416182822132802,
+            0.79087250708452
+          ],
+          "value": 0.7661900756938604
+        }
+      },
+      "predicted_pairs": 1044,
+      "repeat_f1_mean": 0.806194839002774,
+      "repeat_metrics": [
+        {
+          "f1": 0.7924858016601136,
+          "precision": 0.8245454545454546,
+          "recall": 0.7628259041211102
+        },
+        {
+          "f1": 0.8150470219435736,
+          "precision": 0.8716475095785441,
+          "recall": 0.7653490328006728
+        },
+        {
+          "f1": 0.8110516934046347,
+          "precision": 0.8625592417061612,
+          "recall": 0.7653490328006728
+        }
+      ],
+      "repeat_recall_mean": 0.7645079899074853,
+      "runtime_delta_seconds": 11.738204916066024,
+      "runtime_seconds": 43.75665608304553,
+      "transliteration_profile": {
+        "candidate_count": 35563.0,
+        "elapsed_seconds": 5.791674665990286,
+        "nonempty_query_count": 1793.0,
+        "query_count": 1800.0,
+        "query_shared_pair_count": 35563.0,
+        "top_k": 20.0
+      }
+    }
+  },
+  "final_dev_rules": {
+    "learned_pairs": [
+      [
+        "limited",
+        "ltd",
+        57
+      ],
+      [
+        "ltd",
+        "limited",
+        30
+      ],
+      [
+        "international",
+        "intl",
+        21
+      ],
+      [
+        "private",
+        "pvt",
+        18
+      ],
+      [
+        "corporation",
+        "corp",
+        14
+      ]
+    ],
+    "positive_pairs": 1189
+  },
+  "protocol": {
+    "bootstrap_replicates": 1000,
+    "dev_a_rows": 1800,
+    "grouped_folds": 5,
+    "learned_rules_source": "training positive pairs inside each fold; no holdout rows",
+    "repeats": 3,
+    "seed": 20261206,
+    "threshold": 0.97,
+    "true_pairs": 1189
+  }
+}

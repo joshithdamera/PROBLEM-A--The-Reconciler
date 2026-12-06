@@ -1,0 +1,20 @@
+{
+  "b_rows": 50000,
+  "candidate_candidate_count": 25828.0,
+  "candidate_elapsed_seconds": 95.0822107080021,
+  "candidate_nonempty_query_count": 49687.0,
+  "candidate_query_count": 50000.0,
+  "candidate_query_shared_pair_count": 25828.0,
+  "index_seconds": 2.6248585419962183,
+  "load_seconds": 0.3593481669668108,
+  "method": "sparse_char_tfidf_baseline",
+  "normalize_seconds": 0.7118852499988861,
+  "output_pairs": 25828,
+  "output_seconds": 0.1025899579981342,
+  "posting_count": 1227209,
+  "score_seconds": 0.00287462497362867,
+  "tfidf_max_df_ratio": 0.02,
+  "tfidf_terms": 24074,
+  "threshold": 0.8,
+  "total_seconds": 98.88762062496971
+}

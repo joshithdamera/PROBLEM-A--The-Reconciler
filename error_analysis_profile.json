@@ -1,0 +1,23 @@
+{
+  "candidate_recall": 0.947847180109157,
+  "candidate_seconds": 7.260233625012916,
+  "false_negative": 514,
+  "false_positive": 186,
+  "fn_causes": {
+    "name_below_threshold": 8,
+    "no_char_candidate": 63,
+    "structured_name_variation": 393,
+    "weak_or_missing_name": 0
+  },
+  "fp_causes": {
+    "ambiguous_name_collision": 0,
+    "incomplete_disambiguation": 0,
+    "normalization_collision": 0,
+    "structured_conflict": 136
+  },
+  "no_candidate_a": 12,
+  "sample_a_rows": 2500,
+  "shared_pairs": 5755002,
+  "true_pairs": 1649,
+  "true_pairs_not_candidates": 86
+}

@@ -1,4 +1,4 @@
-"""Pair features shared by the baseline diagnostics and learned scorer."""
+"""Missing-aware pair features for the learned scorer."""
 
 from __future__ import annotations
 
@@ -8,18 +8,6 @@ from dataclasses import dataclass
 import numpy as np
 
 from .normalize import normalize_name
-
-
-@dataclass(frozen=True)
-class PairFeature:
-    a_index: int
-    b_index: int
-    cosine: float
-
-
-def make_features(a_index: int, b_index: int, cosine: float) -> PairFeature:
-    """Keep the baseline feature surface explicit for later model upgrades."""
-    return PairFeature(a_index=a_index, b_index=b_index, cosine=cosine)
 
 
 @dataclass(frozen=True)
@@ -109,37 +97,6 @@ def prepared_pair_feature_vector(a: PreparedRow, b: PreparedRow, cosine: float) 
     aa, ac, am = _prepared_field_features(a.fields[3], b.fields[3])
     values.extend((ja, jc, jm, ca, cc, cm, ya, yc, ym, ra, rc, rm, aa, ac, am))
     return np.asarray(values, dtype=np.float64)
-
-
-def pair_feature_vector(a: dict[str, str], b: dict[str, str], cosine: float) -> np.ndarray:
-    """Return missing-aware numeric features for one candidate pair."""
-    an, bn = normalize_name(a.get("name", "")), normalize_name(b.get("name", ""))
-    at, bt = set(an.split()), set(bn.split())
-    union = at | bt
-    intersection = at & bt
-    token_jaccard = len(intersection) / len(union) if union else 0.0
-    token_containment = len(intersection) / min(len(at), len(bt)) if at and bt else 0.0
-    max_len = max(len(an), len(bn), 1)
-    name_length_ratio = min(len(an), len(bn)) / max_len
-    ja, jc, jm = _field_features(a.get("jurisdiction", ""), b.get("jurisdiction", ""))
-    ca, cc, cm = _field_features(a.get("city", ""), b.get("city", ""))
-    ya, yc, ym = _field_features(_year(a.get("incorporated", "")), _year(b.get("incorporated", "")))
-    ra, rc, rm = _field_features(a.get("registry_ref", ""), b.get("registry_ref", ""))
-    aa, ac, am = _field_features(a.get("address_line", ""), b.get("address_line", ""))
-    return np.asarray([
-        cosine,
-        cosine * cosine,
-        float(bool(an) and an == bn),
-        token_jaccard,
-        token_containment,
-        float(abs(len(at) - len(bt))),
-        name_length_ratio,
-        ja, jc, jm,
-        ca, cc, cm,
-        ya, yc, ym,
-        ra, rc, rm,
-        aa, ac, am,
-    ], dtype=np.float64)
 
 
 def make_feature_matrix(

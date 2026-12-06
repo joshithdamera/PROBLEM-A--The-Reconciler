@@ -1,0 +1,86 @@
+{
+  "results": [
+    {
+      "name": "50k noisy BOM UTF-8 quoted commas accents",
+      "output_bytes": 369760,
+      "pinning": "unavailable",
+      "returncode": 0,
+      "seconds": 51.450001707999036,
+      "status": "ok",
+      "stderr_tail": "",
+      "traceback": false
+    },
+    {
+      "deterministic_byte_match": true,
+      "name": "50k noisy deterministic repeat",
+      "output_bytes": 369760,
+      "pinning": "unavailable",
+      "returncode": 0,
+      "seconds": 64.73549537500367,
+      "status": "ok",
+      "stderr_tail": "",
+      "traceback": false
+    },
+    {
+      "name": "30k scaled",
+      "output_bytes": 157904,
+      "pinning": "unavailable",
+      "returncode": 0,
+      "seconds": 38.10263729200233,
+      "status": "ok",
+      "stderr_tail": "",
+      "traceback": false
+    },
+    {
+      "name": "80k scaled",
+      "output_bytes": 1136716,
+      "pinning": "unavailable",
+      "returncode": 0,
+      "seconds": 198.70798370899865,
+      "status": "ok",
+      "stderr_tail": "",
+      "traceback": false
+    },
+    {
+      "name": "Latin-1 odd encoding",
+      "output_bytes": 16,
+      "pinning": "unavailable",
+      "returncode": 0,
+      "seconds": 0.3132627920131199,
+      "status": "ok",
+      "stderr_tail": "",
+      "traceback": false
+    },
+    {
+      "name": "UTF-16 odd encoding",
+      "output_bytes": 16,
+      "pinning": "unavailable",
+      "returncode": 0,
+      "seconds": 0.17826287500793114,
+      "status": "ok",
+      "stderr_tail": "",
+      "traceback": false
+    },
+    {
+      "name": "empty input graceful rejection",
+      "output_bytes": 0,
+      "pinning": "unavailable",
+      "returncode": 2,
+      "seconds": 0.11673800001153722,
+      "status": "handled_error",
+      "stderr_tail": "ERROR: could not parse stress_data_smoke/empty.csv: stress_data_smoke/empty.csv does not have the required register columns\n",
+      "traceback": false
+    },
+    {
+      "name": "malformed input graceful rejection",
+      "output_bytes": 0,
+      "pinning": "unavailable",
+      "returncode": 2,
+      "seconds": 0.13179545901948586,
+      "status": "handled_error",
+      "stderr_tail": "ERROR: could not parse stress_data_smoke/malformed.csv: stress_data_smoke/malformed.csv does not have the required register columns\n",
+      "traceback": false
+    }
+  ],
+  "taskset_available": false
+}

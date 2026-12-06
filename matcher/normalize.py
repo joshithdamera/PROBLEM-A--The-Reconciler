@@ -1,4 +1,4 @@
-"""Text normalization and sparse character n-gram utilities for the baseline."""
+"""Conservative full-name normalization and sparse character n-grams."""
 
 from __future__ import annotations
 
@@ -16,12 +16,10 @@ def fold_accents(value: str) -> str:
 
 
 def normalize_name(value: str) -> str:
-    """Return a conservative baseline name form.
+    """Return a conservative full-name form.
 
-    The baseline deliberately does not remove legal suffixes or expand
-    abbreviations. Those transformations belong in the later approved
-    improvements; removing them here would make this baseline harder to
-    measure honestly.
+    Legal-suffix and abbreviation views are handled separately by
+    ``normalize_variants`` so this full form never silently deletes tokens.
     """
     if not value:
         return ""

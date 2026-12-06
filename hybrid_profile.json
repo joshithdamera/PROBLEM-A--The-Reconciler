@@ -1,0 +1,23 @@
+{
+  "b_rows": 50000,
+  "candidate_block_route_count": 4.0,
+  "candidate_candidate_count": 2156570.0,
+  "candidate_elapsed_seconds": 42.248932750022504,
+  "candidate_nonempty_query_count": 49687.0,
+  "candidate_query_count": 50000.0,
+  "candidate_query_shared_pair_count": 993740.0,
+  "candidate_structured_candidate_count": 1162830.0,
+  "feature_count": 2156570,
+  "index_seconds": 6.6232942920178175,
+  "load_seconds": 0.7108400840079412,
+  "method": "hybrid",
+  "normalize_seconds": 1.3959203329868615,
+  "output_pairs": 27643,
+  "output_seconds": 0.17863924999255687,
+  "posting_count": 1227209,
+  "score_seconds": 22.201890666037798,
+  "tfidf_max_df_ratio": 0.02,
+  "tfidf_terms": 24074,
+  "threshold": 0.95,
+  "total_seconds": 78.21189283300191
+}

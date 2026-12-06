@@ -7,8 +7,10 @@ if [ "$#" -ne 3 ]; then
 fi
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
 exec python3 "$SCRIPT_DIR/run.py" "$@" \
-  --method hybrid \
   --model "$SCRIPT_DIR/hybrid_model.json" \
   --threshold 0.97 \
   --top-k 20 \
